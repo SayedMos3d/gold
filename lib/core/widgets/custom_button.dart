@@ -6,6 +6,7 @@ class CustomButton extends StatelessWidget {
   final Color color;
   final String text;
   final Color textColor;
+  final VoidCallback onPressed;
 
   const CustomButton({
     super.key,
@@ -14,6 +15,7 @@ class CustomButton extends StatelessWidget {
     required this.color,
     required this.text,
     required this.textColor,
+    required this.onPressed,
   });
 
   @override
@@ -25,15 +27,15 @@ class CustomButton extends StatelessWidget {
         style: ElevatedButton.styleFrom(
           backgroundColor: color,
         ),
-        onPressed: () {
-          print('Button Clicked');
-        },
-        child: Text(text,style: TextStyle(
-          fontSize: 30,
-              fontWeight: FontWeight.bold,
-          color: textColor,
-
-        ),),
+        onPressed: onPressed,
+        child: Text(
+          text,
+          style: TextStyle(
+            fontSize: 30,
+            fontWeight: FontWeight.bold,
+            color: textColor,
+          ),
+        ),
       ),
     );
   }
